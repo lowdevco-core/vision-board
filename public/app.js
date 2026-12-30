@@ -119,7 +119,7 @@ async function addPicture(file) {
 
 function setPhone() {
   const [w, h] = size()
-  $('phoneFrame').style.setProperty('--ratio', w / h)
+  $('stage').style.setProperty('--ratio', w / h)
 }
 
 const toCanvas = (img, max) => {
@@ -164,10 +164,7 @@ function addRow(g, before) {
   $('goals').insertBefore(li, before ? $(before.id) : null)
 }
 
-const openGoals = () => { document.querySelector('[name=tab][value=goals]').checked = true }
-
 function addGoal(g, art = {}) {
-  openGoals()
   if (state.sample) { state.goals.map(s => s.id).forEach(removeGoal); state.sample = false; Object.assign(g, place([])) }
   state.goals.push(g)
   live.set(g.id, art)
@@ -286,6 +283,19 @@ for (const g of state.goals) if (g.kind === 'cutout') cut(g)
 
 const at = e => { const b = view.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height] }
 const under = e => hit(items(), ...at(e), view.clientHeight / view.clientWidth)
+const compact = matchMedia('(max-width: 880px)')
+const still = () => compact.matches && !$('stage').classList.contains('full')
+function arrange(on) {
+  $('stage').classList.toggle('full', on)
+  $('grow').querySelector('span').textContent = on ? 'Done' : 'Arrange goals'
+}
+view.onclick = e => {
+  if (!still()) return
+  const g = under(e)
+  arrange(true)
+  select(g?.id)
+}
+
 const fingers = new Map()
 const span = () => {
   const [a, b] = [...fingers.values()]
@@ -294,6 +304,7 @@ const span = () => {
 let drag, pinch
 
 view.onpointerdown = e => {
+  if (still()) return
   fingers.set(e.pointerId, [e.clientX, e.clientY])
   if (drag) {
     if (fingers.size === 2) pinch = { ...span(), s: drag.g.s, r: drag.g.r }
@@ -325,14 +336,11 @@ view.onpointerup = view.onpointercancel = () => {
   fingers.clear()
   pinch = undefined
   if (!drag) return
-  if (!drag.moved) {
-    openGoals()
-    $(drag.g.id).scrollIntoView({ block: 'nearest' })
-  }
+  if (!drag.moved && !compact.matches) $(drag.g.id).scrollIntoView({ block: 'nearest' })
   drag = undefined
   save()
 }
-view.addEventListener('touchstart', e => { if (under(e.touches[0])) e.preventDefault() }, { passive: false })
+view.addEventListener('touchstart', e => { if (!still() && under(e.touches[0])) e.preventDefault() }, { passive: false })
 
 const ACTIONS = {
   remove,
@@ -355,12 +363,7 @@ function act(name) {
 }
 $('tools').onclick = e => act(e.target.closest('button')?.dataset.do)
 $('shuffle').onclick = shuffle
-$('grow').onclick = () => {
-  const big = $('stage').classList.toggle('big')
-  $('grow').setAttribute('aria-pressed', big)
-  $('grow').ariaLabel = big ? 'Done arranging' : 'Full screen'
-}
-view.onkeydown = e => { if (!e.ctrlKey && !e.metaKey && act(KEYS[e.key] ?? e.key)) e.preventDefault() }
+$('grow').onclick = () => arrange(still())
 
 let file
 const onPhone = () => matchMedia('(pointer: coarse)').matches
