@@ -5,68 +5,170 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vision Board</title>
 <meta name="description" content="Pin your goals to a board and download it as a wallpaper sized for your phone. Free, and your photos stay on your device.">
-<meta name="theme-color" content="#16213a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316213a'/%3E%3Crect x='8' y='9' width='16' height='16' fill='%23ffb627'/%3E%3Ccircle cx='16' cy='9' r='4' fill='%23e4523b'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234854ad'/%3E%3Crect x='8' y='9' width='16' height='16' fill='%23f8e6ae'/%3E%3Ccircle cx='16' cy='9' r='4' fill='%23b84a6b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
-<body>
-<section class="stage" aria-label="Your board">
-  <div class="phone" id="phoneFrame">
-    <canvas id="view" tabindex="0" role="application" aria-label="Your board. Select a goal in the list, then use the arrow keys to move it, plus and minus to resize it, and the square brackets to turn it."></canvas>
-    <div class="lock" id="lock" aria-hidden="true"><span id="day"></span><b id="time"></b></div>
+<body id="top">
+<svg class="defs" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#4854ad"/><path fill="#f8e6ae" d="M8 9h16v16H8z"/><circle cx="16" cy="9" r="4" fill="#b84a6b"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M4 4v6h6M4.6 10a8 8 0 1 1-.5 4"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M20 4v6h-6M19.4 10a8 8 0 1 0 .5 4"/></symbol>
+  <symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 10V4h6M20 14v6h-6M4 4l6 6M20 20l-6-6"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+</svg>
+
+<a class="skip" href="#make">Skip to the board maker</a>
+
+<header class="top">
+  <div class="wide">
+    <a class="logo" href="#top"><svg><use href="#i-logo"/></svg>Vision Board</a>
+    <nav aria-label="Main">
+      <a class="far" href="#make">Board maker</a>
+      <a href="#styles">Styles</a>
+    </nav>
+    <a class="btn main" href="#make">Make yours</a>
   </div>
-  <div class="tools" id="tools" role="group" aria-label="Selected goal" hidden>
-    <button type="button" data-do="smaller" aria-label="Smaller">−</button>
-    <button type="button" data-do="bigger" aria-label="Bigger">+</button>
-    <button type="button" data-do="left" aria-label="Turn left">↺</button>
-    <button type="button" data-do="right" aria-label="Turn right">↻</button>
-  </div>
-  <p class="hint" id="hint">Drag to move. Tap a goal to resize or turn it.</p>
-  <label class="check"><input type="checkbox" id="clock" checked> Show lock screen clock</label>
-</section>
+</header>
 
 <main>
-  <p class="brand">Vision Board</p>
-  <h1>Pin your goals to the screen you check all day.</h1>
-  <p class="lead">Add photos or notes, pick a board, and download a wallpaper that fits your phone. Your photos never leave your device.</p>
-
-  <fieldset class="boards" id="boards">
-    <legend>Board</legend>
-    <label><input type="radio" name="board" value="cork"><canvas width="144" height="144"></canvas>Cork</label>
-    <label><input type="radio" name="board" value="steel"><canvas width="144" height="144"></canvas>Steel</label>
-    <label><input type="radio" name="board" value="locker"><canvas width="144" height="144"></canvas>Locker</label>
-    <label><input type="radio" name="board" value="felt"><canvas width="144" height="144"></canvas>Felt</label>
-  </fieldset>
-
-  <section aria-labelledby="goalsHead">
-    <h2 id="goalsHead">Goals</h2>
-    <div class="add">
-      <label class="btn"><input type="file" id="files" accept="image/*" multiple>Add photos</label>
-      <button type="button" class="btn" id="write">Write a note</button>
+  <section class="hero">
+    <div class="wide">
+      <div class="intro">
+        <h1>Pin your goals to the <em>screen you check all day.</em></h1>
+        <p>Turn your photos and notes into a vision board, then save it as a wallpaper that fits your phone.</p>
+        <div class="go">
+          <button type="button" class="btn main big" data-pick="cutout"><svg><use href="#i-photo"/></svg>Add a photo</button>
+          <button type="button" class="btn line big" data-pick="note"><svg><use href="#i-pen"/></svg>Write a note</button>
+        </div>
+        <small>Free, with no account. Photos stay on your device.</small>
+      </div>
+      <div class="show" aria-hidden="true">
+        <canvas id="wall"></canvas>
+        <span class="pinned p1" data-art="pass"></span>
+        <span class="pinned p2" data-art="cutout"></span>
+        <span class="pinned p3" data-art="note"></span>
+        <span class="pinned p4" data-art="bib"></span>
+        <span class="pinned p5" data-art="print"></span>
+        <span class="pinned p6" data-art="home"></span>
+      </div>
     </div>
-    <ul id="goals"></ul>
   </section>
 
-  <section>
-    <h2><label for="phone">Phone</label></h2>
-    <select id="phone">
-      <option value="1206x2622">iPhone 17, 17 Pro, 16 Pro</option>
-      <option value="1320x2868">iPhone 17 Pro Max, 16 Pro Max</option>
-      <option value="1179x2556">iPhone 16, 15, 15 Pro, 14 Pro</option>
-      <option value="1290x2796">iPhone 16 Plus, 15 Plus, 15 Pro Max</option>
-      <option value="1260x2736">iPhone Air</option>
-      <option value="1170x2532">iPhone 14, 13, 12</option>
-      <option value="1080x2340">Samsung Galaxy S25, S24</option>
-      <option value="1440x3120">Samsung Galaxy S25 Ultra, S24 Ultra</option>
-      <option value="1080x2424">Google Pixel 9, 10</option>
-      <option value="1280x2856">Google Pixel 9 Pro, 10 Pro</option>
-    </select>
+  <section class="maker wide" id="make" aria-labelledby="makeHead">
+    <h2 id="makeHead">Make your board</h2>
+
+    <div class="stage" id="stage">
+      <div class="seg" role="radiogroup" aria-label="Preview">
+        <label><input type="radio" name="see" value="lock" checked>Lock</label>
+        <label><input type="radio" name="see" value="home">Home</label>
+        <label><input type="radio" name="see" value="board">Board</label>
+      </div>
+      <div class="phone" id="phoneFrame">
+        <canvas id="view" tabindex="0" role="application" aria-label="Your board. Select a goal in the list, then use the arrow keys to move it, plus and minus to resize it, the square brackets to turn it, and Delete to remove it."></canvas>
+        <div class="lock" aria-hidden="true"><span id="day"></span><b id="time"></b></div>
+        <div class="home" id="home" aria-hidden="true"></div>
+      </div>
+      <div class="tools" id="tools" role="toolbar" aria-label="Arrange">
+        <button type="button" class="icon" data-do="smaller" aria-label="Smaller" title="Smaller"><svg><use href="#i-minus"/></svg></button>
+        <button type="button" class="icon" data-do="bigger" aria-label="Bigger" title="Bigger"><svg><use href="#i-plus"/></svg></button>
+        <button type="button" class="icon" data-do="left" aria-label="Turn left" title="Turn left"><svg><use href="#i-left"/></svg></button>
+        <button type="button" class="icon" data-do="right" aria-label="Turn right" title="Turn right"><svg><use href="#i-right"/></svg></button>
+        <button type="button" class="icon" data-do="remove" aria-label="Remove from board" title="Remove"><svg><use href="#i-bin"/></svg></button>
+        <button type="button" class="icon" id="shuffle" aria-label="Shuffle the arrangement" title="Shuffle"><svg><use href="#i-shuffle"/></svg></button>
+        <button type="button" class="icon grow" id="grow" aria-label="Full screen" aria-pressed="false"><svg><use href="#i-expand"/></svg></button>
+      </div>
+      <p class="hint"><span class="far">Drag a goal to move it. Click it to resize, turn or remove it.</span><span class="near">Drag to move. Pinch to resize or turn.</span></p>
+    </div>
+
+    <div class="panel">
+      <div class="seg tabs" role="radiogroup" aria-label="Edit">
+        <label><input type="radio" name="tab" value="goals" checked>Goals</label>
+        <label><input type="radio" name="tab" value="board">Board</label>
+      </div>
+
+      <fieldset class="block" id="boards">
+        <legend>Board</legend>
+        <div class="swatches">
+          <label><input type="radio" name="board" value="cork"><canvas width="144" height="180"></canvas>Cork</label>
+          <label><input type="radio" name="board" value="steel"><canvas width="144" height="180"></canvas>Steel</label>
+          <label><input type="radio" name="board" value="locker"><canvas width="144" height="180"></canvas>Locker</label>
+          <label><input type="radio" name="board" value="felt"><canvas width="144" height="180"></canvas>Felt</label>
+          <label id="ownBoard" hidden><input type="radio" name="board" value="custom"><canvas width="144" height="180"></canvas>Yours</label>
+          <label class="upload"><input type="file" id="picture" accept="image/*"><span><svg><use href="#i-photo"/></svg></span><b id="pictureLabel">Add image</b></label>
+        </div>
+        <div class="adjust" id="adjust" hidden>
+          <label>Position <input type="range" id="focus" min="0" max="1" step="0.01"></label>
+          <label>Darken <input type="range" id="dim" min="0" max="0.7" step="0.05"></label>
+          <button type="button" class="link" id="dropPicture">Remove image</button>
+        </div>
+      </fieldset>
+
+      <section class="block" id="goalsBlock" aria-labelledby="goalsHead">
+        <h3 id="goalsHead">Goals <small id="count"></small></h3>
+        <div class="add">
+          <label class="btn"><input type="file" id="files" accept="image/*" multiple><svg><use href="#i-photo"/></svg>Add photos</label>
+          <button type="button" class="btn" id="write"><svg><use href="#i-pen"/></svg>Write a note</button>
+        </div>
+        <p class="note" id="sampleNote">These are examples. They clear when you add your own.</p>
+        <ul id="goals"></ul>
+        <p class="empty">Nothing pinned yet. Add a photo, or write your first goal on a note.</p>
+      </section>
+
+      <div class="finish">
+        <select id="phone" aria-label="Phone size">
+          <button type="button"><selectedcontent></selectedcontent></button>
+          <option value="1206x2622">iPhone 17, 17 Pro, 16 Pro</option>
+          <option value="1320x2868">iPhone 17 Pro Max, 16 Pro Max</option>
+          <option value="1179x2556">iPhone 16, 15, 15 Pro, 14 Pro</option>
+          <option value="1290x2796">iPhone 16 Plus, 15 Plus, 15 Pro Max</option>
+          <option value="1260x2736">iPhone Air</option>
+          <option value="1170x2532">iPhone 14, 13, 12</option>
+          <option value="1080x2340">Samsung Galaxy S25, S24</option>
+          <option value="1440x3120">Samsung Galaxy S25 Ultra, S24 Ultra</option>
+          <option value="1080x2424">Google Pixel 9, 10</option>
+          <option value="1280x2856">Google Pixel 9 Pro, 10 Pro</option>
+        </select>
+        <button type="button" class="btn main big" id="download"><svg><use href="#i-down"/></svg>Download</button>
+      </div>
+    </div>
   </section>
 
-  <button type="button" class="btn main" id="download">Download wallpaper</button>
-  <p class="credit">Developed By <a href="https://github.com/lowdevco" target="_blank" rel="noopener">lowdevco</a></p>
+  <section class="styles-show" id="styles" aria-labelledby="stylesHead">
+    <div class="wide">
+      <h2 id="stylesHead">Give every goal its own look</h2>
+      <p class="lead">Pick one to start a goal with it.</p>
+      <ul>
+        <li><button type="button" data-pick="cutout"><span class="pinned" data-art="cutout"></span><strong>Cut-out</strong><span>Just the subject, cut from your photo like a sticker.</span></button></li>
+        <li><button type="button" data-pick="pass"><span class="pinned" data-art="pass"></span><strong>Boarding pass</strong><span>For the trip you keep putting off.</span></button></li>
+        <li><button type="button" data-pick="bib"><span class="pinned" data-art="bib"></span><strong>Race bib</strong><span>The date becomes your runner’s number.</span></button></li>
+        <li><button type="button" data-pick="print"><span class="pinned" data-art="print"></span><strong>Print</strong><span>The whole photo, with a handwritten caption.</span></button></li>
+        <li><button type="button" data-pick="note"><span class="pinned" data-art="note"></span><strong>Sticky note</strong><span>No photo needed. Write it and pin it.</span></button></li>
+      </ul>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wide">
+    <div>
+      <a class="logo" href="#top"><svg><use href="#i-logo"/></svg>Vision Board</a>
+      <p>Put your goals where you’ll see them.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#make">Board maker</a>
+      <a href="#styles">Styles</a>
+    </nav>
+    <p class="credit">Developed By <a href="https://github.com/lowdevco" target="_blank" rel="noopener">lowdevco</a></p>
+  </div>
+</footer>
 
 <template id="row">
   <li>
@@ -75,13 +177,14 @@
       <input type="text" maxlength="60" aria-label="Goal" placeholder="Your goal">
       <input type="date" aria-label="By when" max="9999-12-31">
     </div>
-    <button type="button" class="remove" aria-label="Remove">✕</button>
+    <button type="button" class="icon remove" aria-label="Remove"><svg><use href="#i-bin"/></svg></button>
     <div class="styles" role="radiogroup" aria-label="Style">
       <label><input type="radio" value="cutout">Cut-out</label>
       <label><input type="radio" value="print">Print</label>
       <label><input type="radio" value="pass">Boarding pass</label>
       <label><input type="radio" value="bib">Race bib</label>
     </div>
+    <div class="papers" role="radiogroup" aria-label="Note colour"></div>
     <p class="status" role="status"></p>
   </li>
 </template>
@@ -89,12 +192,12 @@
 <dialog id="done" aria-labelledby="doneHead">
   <h2 id="doneHead">Your wallpaper is ready</h2>
   <img id="result" alt="Your finished wallpaper">
-  <button type="button" class="btn main" id="save">Save image</button>
-  <p>On a phone you can also press and hold the picture to save it.</p>
+  <button type="button" class="btn main big" id="save"><svg><use href="#i-down"/></svg>Save image</button>
+  <p id="next"></p>
   <form method="dialog"><button class="btn">Back to my board</button></form>
 </dialog>
 
-<p id="toast" role="alert" hidden></p>
+<div id="toast" role="alert" popover="manual"><span></span><button type="button" id="undo" hidden>Undo</button></div>
 <noscript>Turn on JavaScript to make a board.</noscript>
 </body>
 </html>

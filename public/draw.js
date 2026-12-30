@@ -1,4 +1,4 @@
-import { wrap, fmtDate } from './layout.js'
+import { crop, wrap, fmtDate } from './layout.js'
 
 const SS = 1.6
 const HAND = 'Caveat, cursive', COND = '"Barlow Condensed", sans-serif'
@@ -87,8 +87,7 @@ function box(w, h, paint) {
 }
 
 function cover(x, img, X, Y, W, H, from = 0.35) {
-  const k = Math.max(W / img.width, H / img.height), w = W / k, h = H / k
-  x.drawImage(img, (img.width - w) / 2, (img.height - h) * from, w, h, X, Y, W, H)
+  x.drawImage(img, ...crop(img.width, img.height, W, H, 0.5, from), X, Y, W, H)
 }
 
 function line(x, text, X, Y, max, size, face) {
@@ -99,11 +98,15 @@ function line(x, text, X, Y, max, size, face) {
   x.fillText(text, X, Y)
 }
 
-const NOTES = [['#ffe27a', '#ffd03f'], ['#bfe8ff', '#8fd3f7'], ['#ffc4d3', '#ff9fb8'], ['#cdf0b4', '#a9df86']]
+export const NOTES = [
+  ['#ffe27a', '#ffd03f', 'Yellow'], ['#bfe8ff', '#8fd3f7', 'Blue'], ['#ffc4d3', '#ff9fb8', 'Pink'], ['#cdf0b4', '#a9df86', 'Green'],
+  ['#ffd3a6', '#ffb673', 'Orange'], ['#e0d0ff', '#c5abf7', 'Purple'], ['#ffffff', '#eef0f4', 'White'],
+]
+export const paperOf = g => g.paper ?? g.seed % 4
 
 const STYLE = {
   note: g => box(330, 330, x => {
-    const [a, b] = NOTES[g.seed % NOTES.length], bg = x.createLinearGradient(0, 0, 90, 330)
+    const [a, b] = NOTES[paperOf(g)], bg = x.createLinearGradient(0, 0, 90, 330)
     bg.addColorStop(0, b); bg.addColorStop(0.22, a); bg.addColorStop(1, b)
     x.fillStyle = bg
     x.beginPath(); x.moveTo(0, 0); x.lineTo(330, 0); x.lineTo(330, 292); x.quadraticCurveTo(320, 324, 286, 330); x.lineTo(0, 330); x.fill()
@@ -215,9 +218,10 @@ function fastener(x, board, seed) {
   if (metal) { x.globalAlpha = 0.35; x.strokeStyle = '#fff'; x.lineWidth = 2; x.beginPath(); x.arc(0, 0, r * 0.7, 0, 7); x.stroke() }
 }
 
-export function compose(x, W, H, tex, board, items, selected) {
-  const k = W / 1000, t = Math.max(W / tex.width, H / tex.height)
-  x.drawImage(tex, 0, 0, W / t, H / t, 0, 0, W, H)
+export function compose(x, W, H, tex, { board, focus, dim }, items, selected) {
+  const k = W / 1000, own = board === 'custom', at = own ? focus : 0.5
+  x.drawImage(tex, ...crop(tex.width, tex.height, W, H, at, at), 0, 0, W, H)
+  if (own) { x.fillStyle = `rgba(10,16,30,${dim})`; x.fillRect(0, 0, W, H) }
   const shadow = (blur, dx, dy, colour) => { x.shadowColor = colour; x.shadowBlur = blur * k; x.shadowOffsetX = dx * k; x.shadowOffsetY = dy * k }
   for (const g of items.toSorted((a, b) => a.z - b.z)) {
     const { c, w, h, pin } = g.art

@@ -58,3 +58,8 @@ export function dropSpecks(alpha, side) {
   const most = patches.reduce((n, p) => Math.max(n, p.length), 0)
   for (const patch of patches) if (patch.length < most / 20) for (const p of patch) alpha[p] = 0
 }
+
+export function crop(w, h, W, H, across, down) {
+  const k = Math.max(W / w, H / h)
+  return [(w - W / k) * across, (h - H / k) * down, W / k, H / k]
+}
