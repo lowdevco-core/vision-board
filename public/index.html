@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vision Board</title>
+<meta name="description" content="Pin your goals to a board and download it as a wallpaper sized for your phone. Free, and your photos stay on your device.">
+<meta name="theme-color" content="#16213a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316213a'/%3E%3Crect x='8' y='9' width='16' height='16' fill='%23ffb627'/%3E%3Ccircle cx='16' cy='9' r='4' fill='%23e4523b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<section class="stage" aria-label="Your board">
+  <div class="phone" id="phoneFrame">
+    <canvas id="view" tabindex="0" role="application" aria-label="Your board. Select a goal in the list, then use the arrow keys to move it, plus and minus to resize it, and the square brackets to turn it."></canvas>
+    <div class="lock" id="lock" aria-hidden="true"><span id="day"></span><b id="time"></b></div>
+  </div>
+  <div class="tools" id="tools" role="group" aria-label="Selected goal" hidden>
+    <button type="button" data-do="smaller" aria-label="Smaller">−</button>
+    <button type="button" data-do="bigger" aria-label="Bigger">+</button>
+    <button type="button" data-do="left" aria-label="Turn left">↺</button>
+    <button type="button" data-do="right" aria-label="Turn right">↻</button>
+  </div>
+  <p class="hint" id="hint">Drag to move. Tap a goal to resize or turn it.</p>
+  <label class="check"><input type="checkbox" id="clock" checked> Show lock screen clock</label>
+</section>
+
+<main>
+  <p class="brand">Vision Board</p>
+  <h1>Pin your goals to the screen you check all day.</h1>
+  <p class="lead">Add photos or notes, pick a board, and download a wallpaper that fits your phone. Your photos never leave your device.</p>
+
+  <fieldset class="boards" id="boards">
+    <legend>Board</legend>
+    <label><input type="radio" name="board" value="cork"><canvas width="144" height="144"></canvas>Cork</label>
+    <label><input type="radio" name="board" value="steel"><canvas width="144" height="144"></canvas>Steel</label>
+    <label><input type="radio" name="board" value="locker"><canvas width="144" height="144"></canvas>Locker</label>
+    <label><input type="radio" name="board" value="felt"><canvas width="144" height="144"></canvas>Felt</label>
+  </fieldset>
+
+  <section aria-labelledby="goalsHead">
+    <h2 id="goalsHead">Goals</h2>
+    <div class="add">
+      <label class="btn"><input type="file" id="files" accept="image/*" multiple>Add photos</label>
+      <button type="button" class="btn" id="write">Write a note</button>
+    </div>
+    <ul id="goals"></ul>
+  </section>
+
+  <section>
+    <h2><label for="phone">Phone</label></h2>
+    <select id="phone">
+      <option value="1206x2622">iPhone 17, 17 Pro, 16 Pro</option>
+      <option value="1320x2868">iPhone 17 Pro Max, 16 Pro Max</option>
+      <option value="1179x2556">iPhone 16, 15, 15 Pro, 14 Pro</option>
+      <option value="1290x2796">iPhone 16 Plus, 15 Plus, 15 Pro Max</option>
+      <option value="1260x2736">iPhone Air</option>
+      <option value="1170x2532">iPhone 14, 13, 12</option>
+      <option value="1080x2340">Samsung Galaxy S25, S24</option>
+      <option value="1440x3120">Samsung Galaxy S25 Ultra, S24 Ultra</option>
+      <option value="1080x2424">Google Pixel 9, 10</option>
+      <option value="1280x2856">Google Pixel 9 Pro, 10 Pro</option>
+    </select>
+  </section>
+
+  <button type="button" class="btn main" id="download">Download wallpaper</button>
+  <p class="credit">Developed By <a href="https://github.com/lowdevco" target="_blank" rel="noopener">lowdevco</a></p>
+</main>
+
+<template id="row">
+  <li>
+    <canvas width="144" height="144" aria-hidden="true"></canvas>
+    <div class="fields">
+      <input type="text" maxlength="60" aria-label="Goal" placeholder="Your goal">
+      <input type="date" aria-label="By when" max="9999-12-31">
+    </div>
+    <button type="button" class="remove" aria-label="Remove">✕</button>
+    <div class="styles" role="radiogroup" aria-label="Style">
+      <label><input type="radio" value="cutout">Cut-out</label>
+      <label><input type="radio" value="print">Print</label>
+      <label><input type="radio" value="pass">Boarding pass</label>
+      <label><input type="radio" value="bib">Race bib</label>
+    </div>
+    <p class="status" role="status"></p>
+  </li>
+</template>
+
+<dialog id="done" aria-labelledby="doneHead">
+  <h2 id="doneHead">Your wallpaper is ready</h2>
+  <img id="result" alt="Your finished wallpaper">
+  <button type="button" class="btn main" id="save">Save image</button>
+  <p>On a phone you can also press and hold the picture to save it.</p>
+  <form method="dialog"><button class="btn">Back to my board</button></form>
+</dialog>
+
+<p id="toast" role="alert" hidden></p>
+<noscript>Turn on JavaScript to make a board.</noscript>
+</body>
+</html>

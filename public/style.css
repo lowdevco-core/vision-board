@@ -1,0 +1,84 @@
+@font-face { font-family: Barlow; font-weight: 500; font-display: swap; src: url(fonts/barlow-latin-500-normal.woff2) }
+@font-face { font-family: Barlow; font-weight: 700; font-display: swap; src: url(fonts/barlow-latin-700-normal.woff2) }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url(fonts/barlow-condensed-latin-700-normal.woff2) }
+@font-face { font-family: Caveat; font-weight: 700; src: url(fonts/caveat-latin-700-normal.woff2) }
+
+:root { --ink: #16213a; --paper: #f2f5f8; --line: #c8d1dc; --soft: #54617a; --gold: #ffb627; --coral: #c43d27 }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; font: 500 17px/1.5 Barlow, system-ui, sans-serif; color: var(--ink); background: var(--paper); display: grid; grid-template-columns: minmax(380px, 5fr) 7fr }
+button, input, select { font: inherit; color: inherit }
+button, select, label:has(input) { cursor: pointer }
+:focus-visible, label:has(input:focus-visible) { outline: 3px solid #2f7fd1; outline-offset: 2px }
+
+.stage { position: sticky; top: 0; height: 100vh; height: 100dvh; background: var(--ink); color: #dfe6f0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px }
+.phone { position: relative; height: min(74vh, 780px); aspect-ratio: var(--ratio); border: 9px solid #05080f; border-radius: 46px; overflow: hidden; box-shadow: 0 0 0 2px #46546f, 0 24px 60px #0008 }
+.phone canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab }
+.phone canvas:active { cursor: grabbing }
+.phone canvas:focus-visible { outline-offset: -5px }
+.lock { position: absolute; inset: 8% 0 auto; text-align: center; color: #fff; text-shadow: 0 1px 8px #0009; pointer-events: none; line-height: 1.05 }
+.lock span { font-size: 15px }
+.lock b { display: block; font-size: 66px; font-variant-numeric: tabular-nums }
+.tools { display: flex; gap: 8px }
+.tools button { width: 48px; height: 44px; border: 0; border-radius: 10px; background: #2b3a5a; color: #fff; font-size: 22px; line-height: 1 }
+.tools button:hover { background: #3a4c72 }
+.hint { margin: 0; font-size: 15px; line-height: 44px }
+.check { font-size: 15px; display: flex; gap: 8px; align-items: center; min-height: 32px }
+.check input { width: 18px; height: 18px; accent-color: var(--gold) }
+
+main { padding: 48px clamp(20px, 5vw, 80px) 80px; max-width: 820px; min-width: 0 }
+.brand { margin: 0 0 40px; font-weight: 700 }
+h1 { font-size: clamp(34px, 4.2vw, 56px); line-height: 1.05; letter-spacing: -.02em; margin: 0; text-wrap: balance }
+.lead { font-size: 19px; color: var(--soft); max-width: 54ch; margin: 18px 0 0 }
+h2, legend { font-size: 24px; font-weight: 700; margin: 0 0 14px; padding: 0 }
+section, fieldset { margin: 44px 0 0 }
+.stage { margin: 0 }
+
+.boards { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px }
+.boards legend { float: left; width: 100% }
+.boards label { display: grid; gap: 6px; justify-items: center; font-size: 15px }
+.boards canvas { width: 76px; height: 76px; border-radius: 14px; border: 3px solid var(--paper); box-shadow: 0 0 0 1px var(--line) }
+.boards label:has(:checked) { font-weight: 700 }
+.boards label:has(:checked) canvas { box-shadow: 0 0 0 3px var(--ink) }
+.boards input, .styles input, .btn input { position: absolute; opacity: 0; width: 1px; height: 1px }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 12px; background: none; font-weight: 700; cursor: pointer }
+.btn:hover { background: #dfe6ee }
+.btn.main { background: var(--gold); border-color: var(--gold); min-height: 58px; font-size: 19px; width: 100% }
+.btn.main:hover { background: #ffc54f }
+.btn:disabled { opacity: .6; cursor: wait }
+main > .btn.main { margin-top: 44px }
+.credit { margin: 36px 0 0; text-align: center; font-size: 15px; color: var(--soft) }
+.credit a { color: var(--ink); font-weight: 700 }
+.add { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+
+#goals { list-style: none; margin: 8px 0 0; padding: 0 }
+#goals li { display: grid; grid-template-columns: 72px 1fr 44px; gap: 10px 14px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: center }
+#goals canvas { width: 72px; height: 72px }
+.fields { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0 }
+.fields input, select { height: 46px; padding: 0 12px; border: 1px solid #8794a8; border-radius: 10px; background: #fff; min-width: 0 }
+.fields [type=text] { flex: 1 1 180px }
+.fields [type=date] { flex: 0 1 160px }
+select { width: 100% }
+.remove { width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: var(--soft) }
+.remove:hover { background: #dfe6ee; color: var(--ink) }
+.styles { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px }
+.styles label { display: flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 10px; background: #e1e8f0; font-size: 15px }
+.styles label:has(:checked) { background: var(--ink); color: #fff }
+.status { grid-column: 1 / -1; margin: 0; font-size: 15px; color: var(--soft) }
+.status:empty { display: none }
+
+dialog { border: 0; border-radius: 20px; padding: 28px; width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); text-align: center; color: var(--ink) }
+dialog::backdrop { background: #0b1222cc }
+dialog img { display: block; height: min(52vh, 480px); max-width: 100%; margin: 0 auto 20px; border-radius: 18px }
+dialog p { font-size: 15px; color: var(--soft); margin: 12px 0 }
+#toast { position: fixed; bottom: 20px; left: 50%; translate: -50% 0; margin: 0; width: max-content; max-width: calc(100vw - 32px); padding: 14px 20px; border-radius: 12px; background: var(--coral); color: #fff; z-index: 2 }
+
+@media (max-width: 860px) {
+  body { display: block }
+  .stage { position: static; height: auto; padding: 28px 16px 20px }
+  .phone { height: min(66vh, 620px) }
+  .lock b { font-size: 54px }
+  main { padding-top: 28px }
+  .brand { margin-bottom: 20px }
+}
