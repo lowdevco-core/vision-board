@@ -95,7 +95,7 @@ header nav a:hover { border-color: var(--pink) }
 .tools .icon { background: #fff }
 .tools .icon:hover:not(:disabled) { background: var(--ink); color: #fff }
 .tools .icon:disabled { opacity: .4 }
-.tools .grow { display: none }
+.tools .grow { display: none; background: var(--ink); color: #fff; font-weight: 700 }
 .hint { margin: 0; font-size: 14px; text-align: center; text-wrap: balance }
 
 .panel { display: grid; gap: 20px; align-content: start; min-width: 0 }
@@ -103,7 +103,6 @@ header nav a:hover { border-color: var(--pink) }
 .block legend { float: left; width: 100%; margin-bottom: 16px }
 .block h3 { margin-bottom: 16px }
 .note { margin: 14px 0 0; font-size: 15px; color: var(--soft) }
-.tabs { display: none }
 .block h3 small { margin-left: 6px; font-size: 15px; font-weight: 500; color: var(--soft) }
 .swatches { clear: both; display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 14px }
 .swatches label { display: grid; gap: 8px; text-align: center; font-size: 15px }
@@ -232,30 +231,24 @@ dialog p { font-size: 15px; color: var(--soft); margin: 14px 0 }
 
   .maker { display: block; width: 100%; padding: 48px 0 }
   .maker > h2, .panel { width: calc(100% - 32px); margin-inline: auto }
-  .stage { --h: calc(46svh - 24px); top: 0; z-index: 5; margin: 20px 0; padding: 12px; border-radius: 0; display: grid; grid-template-columns: 1fr auto 1fr; justify-items: center; gap: 10px }
-  .maker:has([type=text]:focus) .stage:not(.big) { position: relative }
-  .stage:not(.big) .seg { flex-direction: column }
-  .seg label { padding: 0 12px; min-height: 40px; width: 100% }
-  .stage:not(.big) .tools { display: grid; grid-template-columns: auto auto }
-  .tools .grow { display: grid }
-  .stage:not(.big) .hint { display: none }
-  .maker .tabs { display: flex; background: var(--tint) }
-  .tabs label { flex: 1 }
-  .maker:has([name=tab][value=goals]:checked) #boards, .maker:has([name=tab][value=board]:checked) #goalsBlock { display: none }
-  .stage.big { --h: calc(100dvh - 190px); position: fixed; inset: 0; height: 100dvh; z-index: 30; margin: 0; display: flex; justify-content: center; gap: 14px }
-  .big .seg label { padding: 0 20px }
-  .big .tools { gap: 4px }
-  .big .tools .icon { width: 42px }
-  .big .tools .grow { width: 66px; background: var(--pink); color: #fff; font-weight: 700 }
-  .big .grow svg { display: none }
-  .big .grow::after { content: "Done" }
-  body:has(.big) { overflow: hidden }
+  .stage { --h: min(72svh, 180vw); position: static; margin: 20px 0; padding: 20px 16px; border-radius: 0 }
+  .stage:not(.full) :is(.hint, .tools > :not(.grow)) { display: none }
+  .stage:not(.full) canvas { touch-action: auto; cursor: pointer }
+  .tools .grow { display: flex; align-items: center; justify-content: center; gap: 10px; width: auto; height: 48px; padding: 0 24px }
+  .stage.full { --h: min(100dvh - 124px, (100vw - 44px) / var(--ratio)); position: fixed; inset: 0; height: 100dvh; z-index: 30; margin: 0; padding: 12px; justify-content: center; gap: 12px }
+  .full .seg, .full .grow svg { display: none }
+  .full .hint { order: -1 }
+  .full .tools { gap: 4px; width: 100%; justify-content: center }
+  .full .tools .icon { flex: 0 1 42px; min-width: 0; height: 44px }
+  .full .tools .grow { flex: 0 0 66px; padding: 0; background: var(--pink) }
+  body:has(.stage.full) { overflow: hidden }
   .block { padding: 18px 16px }
-  .swatches { grid-template-columns: repeat(3, 1fr); gap: 12px }
-  .swatches :is(canvas, span) { aspect-ratio: 3 / 2; object-fit: cover }
+  .swatches { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px }
+  .swatches label { font-size: 13px; line-height: 1.2 }
+  .swatches :is(canvas, span) { aspect-ratio: 1; object-fit: cover }
   .add { gap: 8px }
   .add .btn { padding: 0 8px; gap: 8px; font-size: 16px }
-  #goals li { scroll-margin-top: calc(46svh + 12px); grid-template-columns: 60px minmax(0, 1fr) 44px; padding: 12px; gap: 12px 10px }
+  #goals li { grid-template-columns: 60px minmax(0, 1fr) 44px; padding: 12px; gap: 12px 10px }
   #goals canvas { width: 60px; height: 60px }
   .fields [type=text], .fields [type=date] { flex: 1 1 100% }
   #goals li:not(.on) [type=date] { display: none }
@@ -272,6 +265,11 @@ dialog p { font-size: 15px; color: var(--soft); margin: 14px 0 }
   .styles-show ul { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; gap: 0; margin: 24px -16px 0; padding: 0 0 12px }
   .styles-show li { flex: 0 0 min(82%, 320px); scroll-snap-align: center }
   .styles-show button { grid-template-rows: 270px auto auto }
+}
+
+@media (max-width: 359px) {
+  header nav { display: none }
+  header .btn { margin-left: auto }
 }
 
 @media (prefers-reduced-motion: reduce) {

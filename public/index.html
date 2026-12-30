@@ -83,17 +83,12 @@
         <button type="button" class="icon" data-do="right" aria-label="Turn right" title="Turn right"><svg><use href="#i-right"/></svg></button>
         <button type="button" class="icon" data-do="remove" aria-label="Remove from board" title="Remove"><svg><use href="#i-bin"/></svg></button>
         <button type="button" class="icon" id="shuffle" aria-label="Shuffle the arrangement" title="Shuffle"><svg><use href="#i-shuffle"/></svg></button>
-        <button type="button" class="icon grow" id="grow" aria-label="Full screen" aria-pressed="false"><svg><use href="#i-expand"/></svg></button>
+        <button type="button" class="icon grow" id="grow"><svg><use href="#i-expand"/></svg><span>Arrange goals</span></button>
       </div>
       <p class="hint"><span class="far">Drag a goal to move it. Click it to resize, turn or remove it.</span><span class="near">Drag to move. Pinch to resize or turn.</span></p>
     </div>
 
     <div class="panel">
-      <div class="seg tabs" role="radiogroup" aria-label="Edit">
-        <label><input type="radio" name="tab" value="goals" checked>Goals</label>
-        <label><input type="radio" name="tab" value="board">Board</label>
-      </div>
-
       <fieldset class="block" id="boards">
         <legend>Board</legend>
         <div class="swatches">
@@ -111,7 +106,7 @@
         </div>
       </fieldset>
 
-      <section class="block" id="goalsBlock" aria-labelledby="goalsHead">
+      <section class="block" aria-labelledby="goalsHead">
         <h3 id="goalsHead">Goals <small id="count"></small></h3>
         <div class="add">
           <label class="btn"><input type="file" id="files" accept="image/*" multiple><svg><use href="#i-photo"/></svg>Add photos</label>
